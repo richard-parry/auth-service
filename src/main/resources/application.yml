@@ -1,0 +1,55 @@
+server:
+  port: ${SERVER_PORT:9000}
+
+spring:
+  application:
+    name: common-auth
+  datasource:
+    url: jdbc:h2:file:${common.auth.data-dir}/common-auth-db;AUTO_SERVER=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  h2:
+    console:
+      enabled: ${COMMON_AUTH_H2_CONSOLE:false}
+      path: /h2-console
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+common:
+  auth:
+    data-dir: ${COMMON_AUTH_DATA_DIR:./data}
+    cors:
+      allowed-origins: ${COMMON_CORS_ORIGINS:http://localhost:3000,http://127.0.0.1:3000,http://localhost:5171,http://127.0.0.1:5171,http://localhost:5172,http://127.0.0.1:5172,http://localhost:5173,http://127.0.0.1:5173,http://localhost:4200,http://127.0.0.1:4200,http://localhost:4201,http://127.0.0.1:4201,http://localhost:4202,http://127.0.0.1:4202,http://localhost:4204,http://127.0.0.1:4204,http://localhost:8102,http://127.0.0.1:8102,http://localhost:8202,http://127.0.0.1:8202,http://localhost:8300,http://127.0.0.1:8300}
+    jwt:
+      issuer: ${COMMON_AUTH_ISSUER:common-auth}
+      access-token-ttl-seconds: ${COMMON_AUTH_ACCESS_TTL_SECONDS:900}
+      refresh-token-ttl-seconds: ${COMMON_AUTH_REFRESH_TTL_SECONDS:604800}
+      ephemeral-keys: false
+      private-key-path: ${COMMON_AUTH_PRIVATE_KEY_PATH:}
+      public-key-path: ${COMMON_AUTH_PUBLIC_KEY_PATH:}
+    bcrypt-strength: ${COMMON_AUTH_BCRYPT_STRENGTH:10}
+    rate-limit:
+      enabled: ${COMMON_AUTH_RATE_LIMIT_ENABLED:true}
+      max-attempts: ${COMMON_AUTH_RATE_LIMIT_MAX_ATTEMPTS:20}
+      window-seconds: ${COMMON_AUTH_RATE_LIMIT_WINDOW_SECONDS:60}
+    bootstrap:
+      enabled: ${COMMON_AUTH_BOOTSTRAP_ENABLED:true}
+      admin-username: ${COMMON_ADMIN_USERNAME:admin}
+      admin-email: ${COMMON_ADMIN_EMAIL:admin@common.local}
+      admin-password: ${COMMON_ADMIN_PASSWORD:AdminPass123!}
+      importer-username: ${AUTH_SYSTEM_USER_USERNAME:system-importer}
+      importer-password: ${AUTH_SYSTEM_USER_PASSWORD:backgammon-local-dev-system-password}
+      loader-username: ${LIBRARY_SYSTEM_USER:system-loader}
+      loader-password: ${LIBRARY_SYSTEM_PASSWORD:system-loader-secret}
